@@ -1,0 +1,49 @@
+import { createBrowserRouter, Navigate } from "react-router";
+import { Layout } from "./components/Layout";
+import { Dashboard } from "./components/Dashboard";
+import { StudentManagement } from "./components/StudentManagement";
+import { FacultyManagement } from "./components/FacultyManagement";
+import { RoomManagement } from "./components/RoomManagement";
+import { ExamManagement } from "./components/ExamManagement";
+import { SeatingAllocation } from "./components/SeatingAllocation";
+import { InvigilatorAllocation } from "./components/InvigilatorAllocation";
+import { AttendanceManagement } from "./components/AttendanceManagement";
+import { Summary } from "./components/Summary";
+import { Reports } from "./components/Reports";
+import { AcademicStructure } from "./components/AcademicStructure";
+import { NotFound } from "./components/NotFound";
+import { LoginAdmin } from "./components/LoginAdmin";
+import { SignupAdmin } from "./components/SignupAdmin";
+
+const router = createBrowserRouter([
+  // Redirect root to admin login
+  { path: "/", element: <Navigate to="/login/admin" replace /> },
+
+  // Admin auth
+  { path: "/login/admin",           Component: LoginAdmin },
+  { path: "/signup/admin",          Component: SignupAdmin },
+
+  // Admin portal
+  {
+    path: "/admin",
+    Component: Layout,
+    children: [
+      { index: true, Component: Dashboard },
+      { path: "academic",     Component: AcademicStructure },
+      { path: "students",     Component: StudentManagement },
+      { path: "faculty-management", Component: FacultyManagement },
+      { path: "rooms",        Component: RoomManagement },
+      { path: "exams",        Component: ExamManagement },
+      { path: "seating",      Component: SeatingAllocation },
+      { path: "invigilation", Component: InvigilatorAllocation },
+      { path: "attendance",   Component: AttendanceManagement },
+      { path: "summary",      Component: Summary },
+      { path: "reports",      Component: Reports },
+      { path: "*",            Component: NotFound },
+    ]
+  },
+
+  { path: "*", element: <Navigate to="/login/admin" replace /> },
+]);
+
+export { router };

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment / secrets — NEVER commit these
+.env
+.env.backend
+.env.local
+.env.*.local
+
+# Rate limiter temp files
+/tmp/
+/tmp/exam_rl/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# Debug/setup scripts
+backend/test.php
+backend/setup.php
+backend/debug_*.php
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Deployment
+.vercel/
+.railway/
